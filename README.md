@@ -40,5 +40,5 @@ Use this add-on in accordance with applicable privacy laws and your forum's priv
 ## Developer
 
 Developed by [Wurind](https://github.com/Wurind).
-
-If you find this add-on useful, consider leaving a star!
+AI was used to make this addon.
+If you find this add-on useful, consider leaving a star! :)
