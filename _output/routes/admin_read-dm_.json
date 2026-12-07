@@ -1,0 +1,11 @@
+{
+    "route_type": "admin",
+    "route_prefix": "read-dm",
+    "sub_name": "",
+    "format": "",
+    "build_class": "",
+    "build_method": "",
+    "controller": "Wurind\\ReadDM:ReadDM",
+    "context": "readDm",
+    "action_prefix": ""
+}

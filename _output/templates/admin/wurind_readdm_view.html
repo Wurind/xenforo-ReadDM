@@ -1,0 +1,371 @@
+<xf:title>{$conversation.title}</xf:title>
+
+<xf:pageaction>
+    <xf:button href="{{ link('read-dm', null, {
+        'search': $search,
+        'users': $users,
+        'page': $listPage
+    }) }}">{{ phrase('back') }}</xf:button>
+
+    <xf:button href="{{ link('read-dm/view', null, {
+        'conversation_id': $conversation.conversation_id,
+        'search': $search,
+        'users': $users,
+        'list_page': $listPage,
+        'page': $page
+    }) }}" icon="refresh">{{ phrase('reload') }}</xf:button>
+</xf:pageaction>
+
+<style>
+    .rdm-stats {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+    }
+
+    .rdm-stat {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 10px 14px;
+        border-right: 1px solid rgba(128,128,128,.15);
+        border-bottom: 1px solid rgba(128,128,128,.10);
+    }
+
+    .rdm-stat:last-child {
+        border-right: 0;
+    }
+
+    .rdm-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        opacity: .65;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .rdm-value {
+        font-weight: 500;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .rdm-participants {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px 10px;
+        max-width: 280px;
+        max-height: 65px;
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+
+    .rdm-user {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-width: 0;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .rdm-user .avatar {
+        flex-shrink: 0;
+        width: 22px;
+        height: 22px;
+        font-size: 13px;
+    }
+
+    .rdm-count {
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .rdm-chat {
+        padding: 14px;
+    }
+
+    .rdm-message {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        margin-bottom: 12px;
+    }
+
+    .rdm-message:last-child {
+        margin-bottom: 0;
+    }
+
+    .rdm-message--starter {
+        align-items: flex-start;
+    }
+
+    .rdm-meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 4px;
+    }
+
+    .rdm-message--starter .rdm-meta {
+        justify-content: flex-start;
+    }
+
+    .rdm-meta .avatar {
+        width: 28px;
+        height: 28px;
+        font-size: 16px;
+        flex-shrink: 0;
+    }
+
+    .rdm-name {
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .rdm-date {
+        font-size: 11px;
+        opacity: .65;
+    }
+
+    .rdm-bubble {
+        box-sizing: border-box;
+        max-width: 85%;
+        padding: 8px 12px;
+        border: 1px solid rgba(128,128,128,.22);
+        border-radius: 9px 2px 9px 9px;
+        background: rgba(128,128,128,.07);
+        overflow-wrap: anywhere;
+        line-height: 1.45;
+        font-size: 13px;
+    }
+
+    .rdm-message--starter .rdm-bubble {
+        background: rgba(43,135,205,.10);
+        border-color: rgba(43,135,205,.25);
+        border-radius: 2px 9px 9px 9px;
+    }
+
+    .rdm-bubble .bbCodeBlock {
+        border: 1px solid rgba(128,128,128,.2);
+        border-left: 3px solid #398cca;
+        background: rgba(128,128,128,.06);
+        border-radius: 4px;
+        margin: 4px 0;
+        overflow: hidden;
+    }
+
+    .rdm-bubble .bbCodeBlock-title {
+        padding: 4px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        background: rgba(128,128,128,.08);
+    }
+
+    .rdm-bubble .bbCodeBlock-content {
+        padding: 7px 8px;
+    }
+
+    .rdm-bubble .bbCodeBlock-expandLink {
+        display: none;
+    }
+
+    .rdm-bubble .bbCodeBlock-expandContent {
+        max-height: none !important;
+    }
+
+    .rdm-bubble img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .rdm-bubble pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .rdm-attachments {
+        margin-top: 6px;
+        font-size: 11px;
+        opacity: .7;
+    }
+
+    @media (max-width: 650px) {
+        .rdm-bubble {
+            max-width: 95%;
+        }
+
+        .rdm-stat {
+            flex: 1 1 100%;
+            border-right: 0;
+            padding: 8px 12px;
+        }
+
+        .rdm-participants {
+            max-width: 100%;
+        }
+
+        .rdm-chat {
+            padding: 10px;
+        }
+    }
+</style>
+
+<div class="block">
+    <div class="block-container">
+
+        <h2 class="block-header">
+            {{ phrase('information') }}
+            <span class="u-muted">#{$conversation.conversation_id}</span>
+        </h2>
+
+        <div class="block-body rdm-stats">
+
+            <div class="rdm-stat">
+                <span class="rdm-label">
+                    {{ phrase('started_by') }}:
+                </span>
+
+                <div class="rdm-user">
+                    <xf:avatar
+                        user="{$conversation.user}"
+                        defaultname="{$conversation.username}"
+                        size="s" />
+
+                    <xf:username
+                        user="{$conversation.user}"
+                        defaultname="{$conversation.username}"
+                        rich="true" />
+                </div>
+            </div>
+
+            <div class="rdm-stat">
+                <span class="rdm-label">
+                    {{ phrase('participants') }}:
+                </span>
+
+                <div class="rdm-participants">
+                    <xf:foreach loop="$participants" value="$participant">
+                        <div class="rdm-user">
+                            <xf:avatar
+                                user="{$participant.user}"
+                                defaultname="{$participant.username}"
+                                size="s" />
+
+                            <xf:username
+                                user="{$participant.user}"
+                                defaultname="{$participant.username}"
+                                rich="true" />
+                        </div>
+                    </xf:foreach>
+                </div>
+            </div>
+
+            <div class="rdm-stat">
+                <span class="rdm-label">
+                    {{ phrase('start_date') }}:
+                </span>
+
+                <span class="rdm-value">
+                    {{ date_time($conversation.start_date) }}
+                </span>
+            </div>
+
+            <div class="rdm-stat">
+                <span class="rdm-label">
+                    {{ phrase('last_message') }}:
+                </span>
+
+                <span class="rdm-value">
+                    {{ date_time($conversation.last_message_date) }}
+                </span>
+            </div>
+
+            <div class="rdm-stat">
+                <span class="rdm-label">
+                    {{ phrase('messages') }}:
+                </span>
+
+                <span class="rdm-count">
+                    {{ number($total) }}
+                </span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="block">
+    <div class="block-container">
+
+        <h2 class="block-header">
+            {$conversation.title}
+        </h2>
+
+        <div class="block-body rdm-chat">
+
+            <xf:foreach loop="$messages" value="$message">
+
+                <div class="rdm-message {{ $message.is_starter ? 'rdm-message--starter' : '' }}">
+
+                    <div class="rdm-meta">
+
+                        <xf:avatar
+                            user="{$message.user}"
+                            defaultname="{$message.username}"
+                            size="s" />
+
+                        <span class="rdm-name">
+                            <xf:username
+                                user="{$message.user}"
+                                defaultname="{$message.username}"
+                                rich="true" />
+                        </span>
+
+                        <span class="rdm-date">
+                            {{ date_time($message.message_date) }}
+                        </span>
+
+                    </div>
+
+                    <div class="rdm-bubble">
+
+                        <div class="bbWrapper">
+                            {{ bb_code($message.message, null, null) }}
+                        </div>
+
+                        <xf:if is="$message.attach_count">
+                            <div class="rdm-attachments">
+                                {{ phrase('attachments') }}:
+                                {{ number($message.attach_count) }}
+                            </div>
+                        </xf:if>
+
+                    </div>
+
+                </div>
+
+            </xf:foreach>
+
+        </div>
+    </div>
+
+    <xf:pagenav
+        page="{$page}"
+        perpage="{$perPage}"
+        total="{$total}"
+        link="read-dm/view"
+        params="{{ {
+            'conversation_id': $conversation.conversation_id,
+            'search': $search,
+            'users': $users,
+            'list_page': $listPage
+        } }}"
+        wrapperclass="block-outer block-outer--after" />
+</div>

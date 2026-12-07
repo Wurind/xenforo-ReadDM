@@ -1,0 +1,9 @@
+{
+    "template": "PAGE_CONTAINER",
+    "description": "Translate Read-DM navigation",
+    "execution_order": 10,
+    "enabled": true,
+    "action": "str_replace",
+    "find": "\t\t\t\t<a href=\"{{ link($navigation.link) }}\">{$navigation.title}</a>",
+    "replace": "<a href=\"{{ link($navigation.link) }}\"><xf:if is=\"$navigation.navigation_id == 'readDmConversations'\">{{ phrase('direct_messages') }}<xf:else />{$navigation.title}</xf:if></a>"
+}

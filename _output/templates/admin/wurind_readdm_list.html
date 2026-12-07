@@ -1,0 +1,264 @@
+<xf:title>Read-DM</xf:title>
+
+<xf:pageaction>
+    <xf:button href="{{ link('read-dm', null, {
+        'search': $search,
+        'users': $users,
+        'page': $page
+    }) }}" icon="refresh">
+        {{ phrase('reload') }}
+    </xf:button>
+</xf:pageaction>
+
+<style>
+    .rdm-list-table {
+        overflow-x: auto;
+    }
+
+    .rdm-list-user {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+        white-space: nowrap;
+    }
+
+    .rdm-list-user .avatar {
+        width: 26px;
+        height: 26px;
+        font-size: 15px;
+        flex-shrink: 0;
+    }
+
+    .rdm-list-name {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .rdm-list-starter {
+        max-width: 170px;
+    }
+
+    .rdm-list-subject {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .rdm-list-recipients {
+        display: grid;
+        grid-auto-rows: 27px;
+        max-height: 54px;
+        min-width: 110px;
+        max-width: 170px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: thin;
+        scrollbar-gutter: stable;
+        scroll-snap-type: y mandatory;
+    }
+
+    .rdm-list-recipients .rdm-list-user {
+        scroll-snap-align: start;
+    }
+
+    .rdm-list-recipients .avatar {
+        width: 22px;
+        height: 22px;
+        font-size: 13px;
+    }
+
+    .rdm-list-date {
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .rdm-list-count {
+        text-align: center;
+        font-size: 13px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .rdm-list-buttons {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 8px 10px;
+    }
+</style>
+
+<xf:form action="{{ link('read-dm') }}" class="block">
+    <div class="block-container">
+
+        <div class="block-body">
+
+            <xf:textboxrow
+                name="users"
+                value="{$users}"
+                label="{{ phrase('users') }}"
+                placeholder="user1, user2" />
+
+            <xf:textboxrow
+                name="search"
+                value="{$search}"
+                label="{{ phrase('search') }}"
+                placeholder="{{ phrase('subject') }}, {{ phrase('messages') }}" />
+
+        </div>
+
+        <div class="block-footer rdm-list-buttons">
+
+            <xf:button type="submit"
+                class="button--primary"
+                icon="search">
+                {{ phrase('search') }}
+            </xf:button>
+
+            <xf:button href="{{ link('read-dm') }}">
+                {{ phrase('clear') }}
+            </xf:button>
+
+        </div>
+
+    </div>
+</xf:form>
+
+<div class="block">
+    <div class="block-container">
+
+		<h2 class="block-header">
+			{{ phrase('direct_messages') }} ({{ number($total) }})
+		</h2>
+
+        <div class="block-body rdm-list-table">
+
+            <xf:if is="$conversations">
+
+                <xf:datalist>
+
+                    <xf:datarow rowtype="header">
+                        <xf:cell>{{ phrase('started_by') }}</xf:cell>
+                        <xf:cell>{{ phrase('subject') }}</xf:cell>
+                        <xf:cell>{{ phrase('start_date') }}</xf:cell>
+                        <xf:cell>{{ phrase('recipients') }}</xf:cell>
+                        <xf:cell>{{ phrase('messages') }}</xf:cell>
+                        <xf:cell>{{ phrase('last_message') }}</xf:cell>
+                    </xf:datarow>
+
+                    <xf:foreach loop="$conversations" value="$conversation">
+
+                        <xf:datarow>
+
+                            <xf:cell>
+                                <div class="rdm-list-user rdm-list-starter">
+
+                                    <xf:avatar
+                                        user="{$conversation.user}"
+                                        defaultname="{$conversation.username}"
+                                        size="s" />
+
+                                    <span class="rdm-list-name">
+
+                                        <xf:username
+                                            user="{$conversation.user}"
+                                            defaultname="{$conversation.username}"
+                                            notooltip="true" />
+
+                                    </span>
+
+                                </div>
+                            </xf:cell>
+
+                            <xf:cell>
+                                <a class="rdm-list-subject"
+                                   href="{{ link('read-dm/view', null, {
+                                       'conversation_id': $conversation.conversation_id,
+                                       'search': $search,
+                                       'users': $users,
+                                       'list_page': $page
+                                   }) }}">
+
+                                    {$conversation.title}
+
+                                </a>
+                            </xf:cell>
+
+                            <xf:cell>
+                                <span class="rdm-list-date">
+                                    {{ date_time($conversation.start_date) }}
+                                </span>
+                            </xf:cell>
+
+                            <xf:cell>
+
+                                <div class="rdm-list-recipients" tabindex="0">
+
+                                    <xf:foreach loop="$conversation.participants" value="$participant">
+
+                                        <div class="rdm-list-user">
+
+                                            <xf:avatar
+                                                user="{$participant.user}"
+                                                defaultname="{$participant.username}"
+                                                size="s" />
+
+                                            <span class="rdm-list-name">
+
+                                                <xf:username
+                                                    user="{$participant.user}"
+                                                    defaultname="{$participant.username}"
+                                                    notooltip="true" />
+
+                                            </span>
+
+                                        </div>
+
+                                    </xf:foreach>
+
+                                </div>
+
+                            </xf:cell>
+
+                            <xf:cell>
+                                <div class="rdm-list-count">
+                                    {{ number($conversation.message_count) }}
+                                </div>
+                            </xf:cell>
+
+                            <xf:cell>
+                                <span class="rdm-list-date">
+                                    {{ date_time($conversation.last_message_date) }}
+                                </span>
+                            </xf:cell>
+
+                        </xf:datarow>
+
+                    </xf:foreach>
+
+                </xf:datalist>
+
+            <xf:else />
+
+                <div class="block-row">
+                    {{ phrase('no_results_found') }}
+                </div>
+
+            </xf:if>
+
+        </div>
+
+    </div>
+
+    <xf:pagenav
+        page="{$page}"
+        perpage="{$perPage}"
+        total="{$total}"
+        link="read-dm"
+        params="{{ {
+            'search': $search,
+            'users': $users
+        } }}"
+        wrapperclass="block-outer block-outer--after" />
+
+</div>

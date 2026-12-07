@@ -1,0 +1,14 @@
+{
+    "legacy_addon_id": "",
+    "title": "[Wurind] Read-DM",
+    "description": "Allows super administrators to read and search all user direct messages.",
+    "version_id": 1000070,
+    "version_string": "1.0.0",
+    "dev": "Wurind",
+    "dev_url": "",
+    "faq_url": "",
+    "support_url": "",
+    "extra_urls": [],
+    "require": [],
+    "icon": "icon.png"
+}

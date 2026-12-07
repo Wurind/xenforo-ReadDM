@@ -1,0 +1,11 @@
+{
+    "parent_navigation_id": "",
+    "display_order": 700,
+    "link": "read-dm",
+    "icon": "fa-eye",
+    "admin_permission_id": "",
+    "debug_only": false,
+    "development_only": false,
+    "super_admin_only": true,
+    "hide_no_children": false
+}

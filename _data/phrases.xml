@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<phrases>
+  <phrase title="admin_navigation.readDm" version_id="1000010" version_string="1.0.0 Alpha"><![CDATA[Read-DM]]></phrase>
+  <phrase title="admin_navigation.readDmConversations" version_id="1000010" version_string="1.0.0 Alpha"><![CDATA[Conversations]]></phrase>
+</phrases>
